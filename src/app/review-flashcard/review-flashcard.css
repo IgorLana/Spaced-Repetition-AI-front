@@ -1,0 +1,193 @@
+.review-flashcard-container {
+  padding: 20px;
+  text-align: center;
+}
+
+.review-flashcard-container h2 {
+  color: var(--text-color);
+  margin-bottom: 20px;
+}
+
+.flashcard-container {
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 30px;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+}
+
+.flashcard-content {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.flashcard-content p {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  color: var(--text-color);
+}
+
+
+.strong {
+    color: #FFA500;
+}
+
+
+
+.flashcard-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+
+.flashcard-content audio {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.review-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.review-buttons button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 1em;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.review-buttons button:hover {
+  transform: translateY(-2px);
+}
+
+.review-buttons button:nth-child(1) { /* Errado */
+  background-color: #e74c3c;
+}
+
+.review-buttons button:nth-child(2) { /* Difícil */
+  background-color: #f39c12;
+}
+
+.review-buttons button:nth-child(3) { /* Bom */
+  background-color: #3498db;
+}
+
+.review-buttons button:nth-child(4) { /* Fácil */
+  background-color: #2ecc71;
+}
+
+.no-flashcards {
+  text-align: center;
+  padding: 50px 20px;
+  background-color: var(--card-background);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.no-flashcards p {
+  font-size: 1.2em;
+  color: var(--text-color);
+  margin-bottom: 20px;
+}
+
+.no-flashcards button {
+  padding: 12px 25px;
+  font-size: 1.1em;
+  border-radius: 8px;
+  background-color: var(--primary-color);
+  color: var(--button-text-color);
+}
+
+.flashcard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.settings-icon {
+  cursor: pointer;
+  font-size: 1.2em; /* Adjusted icon size */
+  color: var(--text-color);
+}
+
+.modal {
+  display: block;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.7);
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-content {
+  background-color: var(--card-background);
+  color: var(--text-color);
+  margin: 10% auto;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  width: 80%;
+  max-width: 500px;
+  border-radius: 10px;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: var(--text-color);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-color);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  background-color: var(--input-background);
+  color: var(--input-text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 5px; /* Added border-radius */
+}
+
+.form-group input[type="file"] {
+  padding: 3px;
+}

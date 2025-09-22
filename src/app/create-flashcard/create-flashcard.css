@@ -1,0 +1,272 @@
+/* Estilos Gerais */
+:host {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --primary-color: #007bff;
+  --secondary-color: #6c757d;
+  --light-gray: #f8f9fa;
+  --border-color: #dee2e6;
+  --text-color: #333;
+  --card-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.create-card-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.create-card-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.create-card-header h2 {
+  font-size: 2rem;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.create-card-header p {
+  font-size: 1rem;
+  color: #666;
+}
+
+/* Seções do Formulário */
+.form-section.card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
+}
+
+.form-section h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.form-group, .media-section {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label, .media-section label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+}
+
+input[type="text"],
+textarea,
+select,
+input[type="number"] {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
+
+/* Container de Prompt de IA */
+.prompt-container {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.prompt-container input {
+  flex-grow: 1;
+}
+
+/* Botões */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  min-height: 48px;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+.btn-primary:disabled {
+  background-color: #a0c7ff;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+  color: white;
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: #5a6268;
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* Mídia */
+.media-preview {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+.media-preview img {
+  max-width: 100%;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+.media-preview audio {
+  width: 100%;
+}
+
+small {
+  display: block;
+  margin-top: 0.5rem;
+  color: #666;
+}
+
+/* Estilos de Loading e Botão Desabilitado */
+.btn:disabled {
+  background-color: #a0c7ff;
+  border-color: #a0c7ff;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: wait;
+}
+
+.btn-loading-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.spinner {
+  width: 1.2em;
+  height: 1.2em;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #ffffff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Estilos para o Seletor de Modo */
+.mode-selector {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+  background-color: #e9ecef;
+  border-radius: 8px;
+  padding: 5px;
+}
+
+.mode-selector button {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: none;
+  background-color: transparent;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  color: #495057;
+}
+
+.mode-selector button.active {
+  background-color: #fff;
+  color: var(--primary-color);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Estilos para a Lista de Cards Gerados */
+.generated-card-list {
+  margin-top: 2rem;
+}
+
+.generated-card-list h4 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.generated-card-list p {
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.generated-card {
+  background-color: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--card-shadow);
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-save {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #28a745; /* Verde */
+  color: white;
+  transition: background-color 0.2s;
+}
+.btn-save:hover {
+  background-color: #218838;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.btn-delete {
+  color: #dc3545; /* Vermelho */
+}
+.btn-delete:hover {
+  background-color: #f8d7da;
+}

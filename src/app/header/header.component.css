@@ -1,0 +1,89 @@
+.header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem; /* Aumentei o padding lateral */
+  background-color: #ffffff; /* Fundo branco para um look mais clean */
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.header-logo a {
+  font-weight: bold;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: #1a202c;
+}
+
+.header-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem; /* Espaçamento entre os links */
+}
+
+.header-links a {
+  text-decoration: none;
+  color: #4a5568;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.header-links a:hover {
+  color: #3d99f5;
+}
+
+/* Novo estilo para o botão de Adicionar Créditos */
+.add-credits-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem; /* Espaço entre o ícone e o texto */
+  padding: 0.6rem 1rem;
+  border: none;
+  background-color: #ffc107; /* Cor dourada/amarela */
+  color: #1a202c; /* Texto escuro para contraste */
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.add-credits-button:hover {
+  background-color: #ffb300;
+  transform: translateY(-2px);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* ✅ ADIÇÃO: Estilo para o nome do usuário */
+.user-name {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+/* Novo estilo para a exibição do saldo */
+.user-balance {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.user-info button {
+  padding: 0.5rem 1rem;
+  border: none;
+  background-color: #e2e8f0;
+  color: #2d3748;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.user-info button:hover {
+  background-color: #cbd5e0;
+}

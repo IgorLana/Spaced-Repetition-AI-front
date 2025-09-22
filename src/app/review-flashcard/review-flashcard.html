@@ -1,0 +1,62 @@
+<h2>Revisar Flashcards</h2>
+
+<div *ngIf="currentFlashcard">
+  <div class="flashcard-container">
+    <div class="flashcard-header">
+      <h3>Flashcard</h3>
+      <div class="settings-icon" (click)="openSettings(currentFlashcard)">
+        <fa-icon [icon]="faCog"></fa-icon>
+      </div>
+    </div>
+    <div class="flashcard-content">
+      <div *ngIf="currentFlashcard.imagePath">
+        <p><strong>Imagem:</strong></p>
+        <img [src]="'https://' + cloudFrontBaseUrl + '/' + currentFlashcard.imagePath" alt="Flashcard Image" style="max-width: 400px;">
+      </div>
+      <div *ngIf="currentFlashcard.audioPath">
+        <p><strong>Áudio:</strong></p>
+        <audio controls [src]="'https://' + cloudFrontBaseUrl + '/' + currentFlashcard.audioPath"></audio>
+      </div>
+
+      <p><strong>Frente: </strong> <span [innerHTML]="currentFlashcard.front | boldText"></span></p>
+      <p *ngIf="showBack"><strong>Verso: </strong> <span [innerHTML]="currentFlashcard.back | boldText"></span></p>
+    </div>
+    <button *ngIf="!showBack" (click)="revealBack()">Mostrar Verso</button>
+
+    <div *ngIf="showBack" class="review-buttons">
+      <button (click)="submitReview(currentFlashcard.id!, ReviewRating.ERRADO)">Errado</button>
+      <button (click)="submitReview(currentFlashcard.id!, ReviewRating.DIFICIL)">Difícil</button>
+      <button (click)="submitReview(currentFlashcard.id!, ReviewRating.BOM)">Bom</button>
+      <button (click)="submitReview(currentFlashcard.id!, ReviewRating.FACIL)">Fácil</button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!currentFlashcard && !loading">
+  <p>Não há flashcards para revisar no momento. Parabéns!</p>
+  <button (click)="loadFlashcards()">Recarregar Flashcards</button>
+</div>
+
+<div *ngIf="loading">
+  <p>Carregando flashcards...</p>
+</div>
+
+<div *ngIf="selectedFlashcard" class="modal">
+  <div class="modal-content">
+    <span class="close" (click)="closeSettings()">&times;</span>
+    <h2>Edit Flashcard</h2>
+    <div class="form-group">
+      <label for="front">Front</label>
+      <input id="front" [(ngModel)]="selectedFlashcard.front" placeholder="Front">
+    </div>
+    <div class="form-group">
+      <label for="back">Back</label>
+      <input id="back" [(ngModel)]="selectedFlashcard.back" placeholder="Back">
+    </div>
+
+    <div class="modal-buttons">
+      <button (click)="updateFlashcard()">Save</button>
+      <button (click)="deleteFlashcard()">Delete</button>
+    </div>
+  </div>
+</div>

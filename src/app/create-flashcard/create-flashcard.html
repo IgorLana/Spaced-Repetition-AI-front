@@ -1,0 +1,140 @@
+<div class="create-card-container">
+  <div class="create-card-header">
+    <h2 *ngIf="!showMultipleMode">Criar Novo Flashcard</h2>
+    <h2 *ngIf="showMultipleMode">Criar Múltiplos Flashcards</h2>
+    <p *ngIf="!showMultipleMode">Preencha os campos manualmente ou use as ferramentas de IA para gerar o conteúdo.</p>
+  </div>
+
+  <ng-container *ngIf="!showMultipleMode">
+    <form (ngSubmit)="saveFlashcard()" #flashcardForm="ngForm" class="create-card-form">
+      <div class="form-section card">
+        <h3>Conteúdo Principal</h3>
+        <div class="form-group">
+          <label for="front">Frente</label>
+          <input type="text" id="front" [(ngModel)]="flashcard.front" name="front" required placeholder="Ex: Qual a capital da França?">
+        </div>
+        <div class="form-group">
+          <label for="back">Verso</label>
+          <textarea id="back" [(ngModel)]="flashcard.back" name="back" rows="3" placeholder="Ex: Paris"></textarea>
+        </div>
+      </div>
+      <div class="form-section card">
+          <h3>Ferramentas de IA</h3>
+          <div class="media-section">
+            <label>Imagem</label>
+            <div *ngIf="generatedImagePreviewUrl" class="media-preview">
+              <img [src]="generatedImagePreviewUrl" alt="Imagem gerada">
+              <button type="button" class="btn btn-secondary" (click)="removeUserFile('image')">Remover Imagem</button>
+            </div>
+            <button type="button" class="btn btn-secondary" (click)="showImagePrompt = !showImagePrompt">
+              {{ showImagePrompt ? 'Fechar' : 'Gerar Imagem com IA' }}
+            </button>
+            <div *ngIf="showImagePrompt">
+              <div class="form-group">
+                <label for="imageStyle">Estilo da Imagem</label>
+                <select id="imageStyle" [(ngModel)]="selectedImageStyle" name="imageStyle" required>
+                  <option *ngFor="let style of imageStyleValues" [value]="style">
+                    {{ imageStyleLabel[style] }}
+                  </option>
+                </select>
+              </div>
+              <div class="prompt-container">
+                <input type="text" [(ngModel)]="imagePrompt" name="imagePrompt" placeholder="Descreva a imagem que você quer">
+                <button type="button" class="btn" (click)="generateImage()" [disabled]="isLoadingImage">
+                  <span *ngIf="!isLoadingImage">Gerar</span>
+                  <span *ngIf="isLoadingImage" class="btn-loading-content">
+                    <div class="spinner"></div>
+                    <span>Gerando...</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <input type="file" (change)="onFileSelected($event, 'image')" accept="image/*">
+          </div>
+          <div class="media-section">
+            <label>Áudio</label>
+            <div *ngIf="generatedAudioPreviewUrl" class="media-preview">
+              <audio controls [src]="generatedAudioPreviewUrl"></audio>
+              <button type="button" class="btn btn-secondary" (click)="removeUserFile('audio')">Remover Áudio</button>
+            </div>
+            <button type="button" class="btn btn-secondary" (click)="showAudioPrompt = !showAudioPrompt">
+              {{ showAudioPrompt ? 'Fechar' : 'Gerar Áudio com IA' }}
+            </button>
+            <div *ngIf="showAudioPrompt" class="prompt-container">
+              <input type="text" [(ngModel)]="audioPrompt" name="audioPrompt" placeholder="Digite o texto para ser falado">
+              <button type="button" class="btn" (click)="generateAudio()" [disabled]="isLoadingAudio">
+                <span *ngIf="!isLoadingAudio">Gerar</span>
+                <span *ngIf="isLoadingAudio" class="btn-loading-content">
+                  <div class="spinner"></div>
+                  <span>Gerando...</span>
+                </span>
+              </button>
+            </div>
+            <input type="file" (change)="onFileSelected($event, 'audio')" accept="audio/*">
+          </div>
+        </div>
+        <div class="form-section card">
+          <h3>Gerar Tudo com IA</h3>
+          <div class="form-group">
+            <label for="full-ai-prompt">Digite uma palavra ou conceito</label>
+            <div class="prompt-container">
+              <input type="text" id="full-ai-prompt" [(ngModel)]="fullAiPrompt" name="fullAiPrompt" placeholder="Ex: Mitocôndria">
+              <button type="button" class="btn" (click)="generateAllWithAi()" [disabled]="isLoadingFull">
+                <span *ngIf="!isLoadingFull">Gerar Flashcard</span>
+                <span *ngIf="isLoadingFull" class="btn-loading-content">
+                  <div class="spinner"></div>
+                  <span>Gerando...</span>
+                </span>
+              </button>
+            </div>
+            <small>A IA irá preencher/substituir os campos acima. Você poderá editá-los antes de salvar.</small>
+          </div>
+        </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="!flashcardForm.form.valid">Salvar Flashcard</button>
+      </div>
+    </form>
+  </ng-container>
+
+  <ng-container *ngIf="showMultipleMode">
+    <div class="form-section card">
+      <h3>Gerar Múltiplos Flashcards com IA</h3>
+      <div class="form-group">
+        <label for="multiple-prompt">Tópico Principal</label>
+        <input type="text" id="multiple-prompt" [(ngModel)]="multiplePrompt" name="multiplePrompt" placeholder="Ex: Capitais da Europa">
+      </div>
+      <div class="form-group">
+        <label for="multiple-quantity">Quantidade</label>
+        <input type="number" id="multiple-quantity" [(ngModel)]="multipleQuantity" name="multipleQuantity" min="1" max="10">
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" (click)="generateMultiple()" [disabled]="isLoadingMultiple">
+          <span *ngIf="!isLoadingMultiple">Gerar</span>
+          <span *ngIf="isLoadingMultiple" class="btn-loading-content">
+            <div class="spinner"></div>
+            <span>Gerando...</span>
+          </span>
+        </button>
+      </div>
+    </div>
+     
+    <div *ngIf="generatedCards.length > 0" class="generated-card-list">
+      <h4>Flashcards Gerados ({{ generatedCards.length }})</h4>
+      <p>Edite o conteúdo se necessário e salve os flashcards no seu deck.</p>
+      <div *ngFor="let card of generatedCards; let i = index" class="generated-card">
+        <div class="form-group">
+          <label>Frente</label>
+          <input type="text" [(ngModel)]="card.front" name="gen-front-{{i}}">
+        </div>
+        <div class="form-group">
+          <label>Verso</label>
+          <textarea [(ngModel)]="card.back" name="gen-back-{{i}}" rows="3"></textarea>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-icon btn-delete" (click)="removeGeneratedCard(i)">Excluir</button>
+          <button type="button" class="btn-save" (click)="saveGeneratedCard(card, i)">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

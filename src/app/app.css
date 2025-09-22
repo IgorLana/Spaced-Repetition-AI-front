@@ -1,0 +1,5 @@
+
+:host {
+  /* Deixe esta propriedade para garantir que o componente se comporta como um bloco */
+  display: block;
+}

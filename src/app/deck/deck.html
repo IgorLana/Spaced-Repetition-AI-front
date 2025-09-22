@@ -1,0 +1,100 @@
+<div class="deck-page-container">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Meus Decks</h1>
+      <p class="page-subtitle">Crie, gira e estude os seus baralhos de flashcards.</p>
+    </div>
+    <button class="create-deck-btn" (click)="openCreateDeckModal()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path></svg>
+      <span>Criar Novo Deck</span>
+    </button>
+  </header>
+
+  <div *ngIf="decks && decks.length > 0; else noDecks" class="deck-grid">
+    <div *ngFor="let deck of decks" class="deck-card" (click)="goToDeckDetails(deck.id)" tabindex="0" (keydown.enter)="goToDeckDetails(deck.id)">
+      <h3 class="deck-card-title">{{ deck.name }}</h3>
+      <p class="deck-card-description">{{ deck.description || 'Sem descrição' }}</p>
+    </div>
+  </div>
+
+  <ng-template #noDecks>
+    <div class="empty-state-container">
+      <div class="empty-state-content">
+        <h2 class="empty-state-title">A sua biblioteca está vazia</h2>
+        <p class="empty-state-text">Parece que ainda não criou nenhum deck. Que tal começar agora?</p>
+        <button class="create-deck-btn-empty" (click)="openCreateDeckModal()">
+          Criar o seu primeiro Deck
+        </button>
+      </div>
+    </div>
+  </ng-template>
+</div>
+
+<div *ngIf="showCreateDeckModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full flex items-center justify-center">
+  <div class="relative p-6 border w-full max-w-lg shadow-lg rounded-md bg-white">
+    <div class="text-center">
+      <h3 class="text-xl leading-6 font-medium text-gray-900">Criar Novo Deck</h3>
+      <div class="mt-4">
+        <form (ngSubmit)="createDeck()">
+          <div class="form-group">
+            <label for="newDeckName">Nome do Deck</label>
+            <input id="newDeckName" type="text" [(ngModel)]="newDeck.name" name="newDeckName" required placeholder="Ex: Vocabulário de Espanhol">
+          </div>
+          <div class="form-group">
+            <label for="newDeckDescription">Descrição</label>
+            <input id="newDeckDescription" type="text" [(ngModel)]="newDeck.description" name="newDeckDescription" placeholder="Ex: Palavras essenciais para viagens">
+          </div>
+          <div class="form-group">
+            <label for="deckType">Tipo de Baralho</label>
+            <select id="deckType" [(ngModel)]="newDeck.deckType" name="deckType" (change)="onDeckTypeChange()" required>
+              <option *ngFor="let type of deckTypeValues" [value]="type">{{ type }}</option>
+            </select>
+          </div>
+          <div *ngIf="newDeck.deckType === deckType.LANGUAGE" class="language-section">
+            <div class="form-group">
+              <label for="targetLanguage">Idioma de Estudo</label>
+              <select id="targetLanguage" [(ngModel)]="newDeck.targetLanguage" name="targetLanguage" required>
+                <option *ngFor="let lang of languageValues" [value]="lang">{{ languageLabel[lang] }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sourceLanguage">Idioma Nativo</label>
+              <select id="sourceLanguage" [(ngModel)]="newDeck.sourceLanguage" name="sourceLanguage" required>
+                <option *ngFor="let lang of languageValues" [value]="lang">{{ languageLabel[lang] }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ai-settings-section">
+            <h4 class="ai-section-title">Configurações de Geração com IA</h4>
+            
+            <div class="ai-option-group">
+              <div class="checkbox-group">
+                <input id="generateImage" type="checkbox" [checked]="newDeck.generateImage" name="generateImage" (change)="onGenerateImageChange($event)">
+                <label for="generateImage">Gerar Imagens com IA</label>
+              </div>
+              <div *ngIf="newDeck.generateImage" class="form-group indented">
+                <label for="imageStyle">Estilo da Imagem</label>
+                <select id="imageStyle" [(ngModel)]="newDeck.imageStyle" name="imageStyle" required>
+                  <option *ngFor="let style of imageStyleValues" [value]="style">{{ imageStyleLabel[style] }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ai-option-group">
+              <div class="checkbox-group">
+                <input id="generateAudio" type="checkbox" [checked]="newDeck.generateAudio" name="generateAudio" (change)="onGenerateAudioChange($event)">
+                <label for="generateAudio">Gerar Áudios com IA</label>
+              </div>
+            </div>
+          </div>
+          
+          <div class="modal-actions">
+            <button (click)="closeCreateDeckModal()" type="button" class="btn btn-secondary">Cancelar</button>
+            <button id="ok-btn" class="btn btn-primary" type="submit" [disabled]="!newDeck.name">Criar Deck</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
